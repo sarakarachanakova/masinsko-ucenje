@@ -1,0 +1,438 @@
+{
+  "n_samples": 229,
+  "samples_per_site": {
+    "Парк": 132,
+    "Индустриска зона": 56,
+    "Депонија": 41
+  },
+  "risk_distribution": {
+    "Низок": 24,
+    "Умерен": 34,
+    "Значителен": 67,
+    "Многу висок": 104
+  },
+  "pca_explained_variance": [
+    0.5535,
+    0.1659,
+    0.1095,
+    0.0676
+  ],
+  "kmeans_ari_vs_site": 0.1259,
+  "er_share_overall": {
+    "Cu": 2.67,
+    "Zn": 0.75,
+    "Ni": 0.99,
+    "Pb": 2.52,
+    "Cr": 0.32,
+    "Cd": 50.72,
+    "As": 4.97,
+    "Hg": 37.05
+  },
+  "risk": {
+    "title": "Ниво на еколошки ризик (RI)",
+    "classes": [
+      "Низок",
+      "Умерен",
+      "Значителен",
+      "Многу висок"
+    ],
+    "cv": {
+      "DQN агент (наш)": {
+        "accuracy": [
+          0.821,
+          0.0471
+        ],
+        "balanced_accuracy": [
+          0.8331,
+          0.0591
+        ],
+        "macro_f1": [
+          0.816,
+          0.0633
+        ]
+      },
+      "Мнозинска класа": {
+        "accuracy": [
+          0.4541,
+          0.0054
+        ],
+        "balanced_accuracy": [
+          0.25,
+          0.0
+        ],
+        "macro_f1": [
+          0.1561,
+          0.0013
+        ]
+      },
+      "Логистичка регресија": {
+        "accuracy": [
+          0.7946,
+          0.0407
+        ],
+        "balanced_accuracy": [
+          0.8066,
+          0.0359
+        ],
+        "macro_f1": [
+          0.7856,
+          0.0389
+        ]
+      },
+      "SVM (RBF)": {
+        "accuracy": [
+          0.8212,
+          0.0348
+        ],
+        "balanced_accuracy": [
+          0.847,
+          0.0574
+        ],
+        "macro_f1": [
+          0.8314,
+          0.0592
+        ]
+      },
+      "Random Forest": {
+        "accuracy": [
+          0.821,
+          0.0418
+        ],
+        "balanced_accuracy": [
+          0.825,
+          0.0448
+        ],
+        "macro_f1": [
+          0.806,
+          0.0488
+        ]
+      },
+      "MLP (надгледувано)": {
+        "accuracy": [
+          0.8821,
+          0.045
+        ],
+        "balanced_accuracy": [
+          0.8705,
+          0.0371
+        ],
+        "macro_f1": [
+          0.8655,
+          0.044
+        ]
+      }
+    },
+    "test": {
+      "accuracy": 0.8261,
+      "balanced_accuracy": 0.8282,
+      "macro_f1": 0.806,
+      "report": {
+        "Низок": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1-score": 0.8,
+          "support": 5.0
+        },
+        "Умерен": {
+          "precision": 0.6,
+          "recall": 0.8571428571428571,
+          "f1-score": 0.7058823529411765,
+          "support": 7.0
+        },
+        "Значителен": {
+          "precision": 0.8461538461538461,
+          "recall": 0.8461538461538461,
+          "f1-score": 0.8461538461538461,
+          "support": 13.0
+        },
+        "Многу висок": {
+          "precision": 0.9444444444444444,
+          "recall": 0.8095238095238095,
+          "f1-score": 0.8717948717948718,
+          "support": 21.0
+        },
+        "accuracy": 0.8260869565217391,
+        "macro avg": {
+          "precision": 0.7976495726495727,
+          "recall": 0.8282051282051281,
+          "f1-score": 0.8059577677224736,
+          "support": 46.0
+        },
+        "weighted avg": {
+          "precision": 0.8485507246376811,
+          "recall": 0.8260869565217391,
+          "f1-score": 0.8314971473539248,
+          "support": 46.0
+        }
+      }
+    },
+    "waterfall_sample": {
+      "id": "YXS16-6",
+      "site": "Парк",
+      "true": "Многу висок",
+      "pred": "Многу висок",
+      "RI": 660.7,
+      "values_mgkg": {
+        "Cu": 21.7,
+        "Zn": 157.0,
+        "Ni": 9.7,
+        "Pb": 90.7,
+        "Cr": 46.0,
+        "Cd": 0.104,
+        "As": 132.0,
+        "Hg": 0.837
+      },
+      "shap": {
+        "Cu": 0.0225,
+        "Zn": 0.0365,
+        "Ni": 0.111,
+        "Pb": 0.0095,
+        "Cr": 0.0276,
+        "Cd": -0.203,
+        "As": 0.1522,
+        "Hg": 0.2339
+      }
+    },
+    "importance_rank_spearman": {
+      "Random Forest (Tree SHAP)": 0.429,
+      "Пермутациска важност (DQN)": 0.952,
+      "Удел во RI (домен)": 0.762
+    },
+    "importance_top3": {
+      "DQN агент (Kernel SHAP)": [
+        "Cd",
+        "Hg",
+        "Ni"
+      ],
+      "Random Forest (Tree SHAP)": [
+        "Hg",
+        "Cd",
+        "Cu"
+      ],
+      "Пермутациска важност (DQN)": [
+        "Cd",
+        "Hg",
+        "As"
+      ],
+      "Удел во RI (домен)": [
+        "Cd",
+        "Hg",
+        "As"
+      ]
+    },
+    "surrogate_depth": 4,
+    "surrogate_fidelity_test": 0.7174,
+    "surrogate_accuracy_test": 0.6957
+  },
+  "source": {
+    "title": "Извор / тип на локација",
+    "classes": [
+      "Парк",
+      "Депонија",
+      "Индустриска зона"
+    ],
+    "cv": {
+      "DQN агент (наш)": {
+        "accuracy": [
+          0.8429,
+          0.0516
+        ],
+        "balanced_accuracy": [
+          0.8663,
+          0.0433
+        ],
+        "macro_f1": [
+          0.8347,
+          0.0465
+        ]
+      },
+      "Мнозинска класа": {
+        "accuracy": [
+          0.5764,
+          0.0109
+        ],
+        "balanced_accuracy": [
+          0.3333,
+          0.0
+        ],
+        "macro_f1": [
+          0.2438,
+          0.0029
+        ]
+      },
+      "Логистичка регресија": {
+        "accuracy": [
+          0.7815,
+          0.0832
+        ],
+        "balanced_accuracy": [
+          0.7952,
+          0.0659
+        ],
+        "macro_f1": [
+          0.7661,
+          0.0842
+        ]
+      },
+      "SVM (RBF)": {
+        "accuracy": [
+          0.821,
+          0.0495
+        ],
+        "balanced_accuracy": [
+          0.8427,
+          0.0395
+        ],
+        "macro_f1": [
+          0.8072,
+          0.0513
+        ]
+      },
+      "Random Forest": {
+        "accuracy": [
+          0.8074,
+          0.0547
+        ],
+        "balanced_accuracy": [
+          0.7972,
+          0.0872
+        ],
+        "macro_f1": [
+          0.7807,
+          0.0728
+        ]
+      },
+      "MLP (надгледувано)": {
+        "accuracy": [
+          0.856,
+          0.0285
+        ],
+        "balanced_accuracy": [
+          0.8279,
+          0.0376
+        ],
+        "macro_f1": [
+          0.8339,
+          0.0321
+        ]
+      }
+    },
+    "test": {
+      "accuracy": 0.7826,
+      "balanced_accuracy": 0.7999,
+      "macro_f1": 0.7667,
+      "report": {
+        "Парк": {
+          "precision": 0.8695652173913043,
+          "recall": 0.7407407407407407,
+          "f1-score": 0.8,
+          "support": 27.0
+        },
+        "Депонија": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1-score": 0.6666666666666666,
+          "support": 8.0
+        },
+        "Индустриска зона": {
+          "precision": 0.7692307692307693,
+          "recall": 0.9090909090909091,
+          "f1-score": 0.8333333333333334,
+          "support": 11.0
+        },
+        "accuracy": 0.782608695652174,
+        "macro avg": {
+          "precision": 0.7462653288740245,
+          "recall": 0.7999438832772165,
+          "f1-score": 0.7666666666666667,
+          "support": 46.0
+        },
+        "weighted avg": {
+          "precision": 0.7986912898066016,
+          "recall": 0.782608695652174,
+          "f1-score": 0.7847826086956522,
+          "support": 46.0
+        }
+      }
+    },
+    "waterfall_sample": {
+      "id": "HP16-15",
+      "site": "Индустриска зона",
+      "true": "Индустриска зона",
+      "pred": "Индустриска зона",
+      "RI": 9978.9,
+      "values_mgkg": {
+        "Cu": 33.9,
+        "Zn": 1600.0,
+        "Ni": 16.6,
+        "Pb": 187.0,
+        "Cr": 59.0,
+        "Cd": 17.65,
+        "As": 22.4,
+        "Hg": 0.82
+      },
+      "shap": {
+        "Cu": 0.0561,
+        "Zn": -0.6192,
+        "Ni": 0.0589,
+        "Pb": 0.3228,
+        "Cr": 0.1293,
+        "Cd": 0.4854,
+        "As": -0.0349,
+        "Hg": 0.0378
+      }
+    },
+    "importance_rank_spearman": {
+      "Random Forest (Tree SHAP)": 0.5,
+      "Пермутациска важност (DQN)": 0.333
+    },
+    "importance_top3": {
+      "DQN агент (Kernel SHAP)": [
+        "Zn",
+        "Cu",
+        "As"
+      ],
+      "Random Forest (Tree SHAP)": [
+        "Hg",
+        "Cu",
+        "As"
+      ],
+      "Пермутациска важност (DQN)": [
+        "As",
+        "Hg",
+        "Pb"
+      ]
+    },
+    "surrogate_depth": 3,
+    "surrogate_fidelity_test": 0.7826,
+    "surrogate_accuracy_test": 0.8261
+  },
+  "background_mgkg": {
+    "Cu": 17.0,
+    "Zn": 47.3,
+    "Ni": 14.4,
+    "Pb": 36.0,
+    "Cr": 50.5,
+    "Cd": 0.056,
+    "As": 8.9,
+    "Hg": 0.078
+  },
+  "dqn_config": {
+    "hidden": [
+      64,
+      64
+    ],
+    "lr": 0.001,
+    "gamma": 0.1,
+    "batch_size": 64,
+    "buffer_size": 20000,
+    "episodes": 300,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_frac": 0.6,
+    "target_update": 500,
+    "huber_delta": 1.0,
+    "seed": 42
+  },
+  "runtime_s": 393.0
+}

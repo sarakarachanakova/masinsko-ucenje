@@ -1,0 +1,19 @@
+[risk] 5-кратна крос-валидација ...
+  [risk] fold 1/5 готов
+  [risk] fold 2/5 готов
+  [risk] fold 3/5 готов
+  [risk] fold 4/5 готов
+  [risk] fold 5/5 готов
+[risk] тренирање на финален агент ...
+[risk] SHAP ...
+[risk] готово: test macro-F1 = 0.806, сурогат верност = 0.72
+[source] 5-кратна крос-валидација ...
+  [source] fold 1/5 готов
+  [source] fold 2/5 готов
+  [source] fold 3/5 готов
+  [source] fold 4/5 готов
+  [source] fold 5/5 готов
+[source] тренирање на финален агент ...
+[source] SHAP ...
+[source] готово: test macro-F1 = 0.767, сурогат верност = 0.78
+Вкупно време: 393.0 s
